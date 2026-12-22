@@ -1,0 +1,135 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "title": "NS-API-Schlüssel",
+                "description": "Gib deinen NS-API-Schlüssel ein. Das ist der Primärschlüssel deines **Ns-App**-Abonnements auf [apiportal.ns.nl]({portal_url}).",
+                "data": {
+                    "api_key": "API-Schlüssel"
+                }
+            },
+            "station": {
+                "title": "Abfahrtsbahnhof",
+                "description": "Wähle deinen Abfahrtsbahnhof aus. Füge dann über **Ziel verfolgen** die Bahnhöfe hinzu, zu denen du fährst. Für jedes Ziel siehst du den nächsten Zug, mit dem du es von hier aus erreichst.",
+                "data": {
+                    "station": "Bahnhof"
+                }
+            },
+            "reauth_confirm": {
+                "title": "NS-API-Schlüssel abgelehnt",
+                "description": "NS akzeptiert den gespeicherten API-Schlüssel nicht mehr. Gib einen neuen ein.",
+                "data": {
+                    "api_key": "API-Schlüssel"
+                }
+            }
+        },
+        "error": {
+            "invalid_auth": "Der API-Schlüssel wurde abgelehnt. Prüfe, ob du den Schlüssel des Ns-App-Abonnements kopiert hast.",
+            "cannot_connect": "Die NS-API ist nicht erreichbar."
+        },
+        "abort": {
+            "already_configured": "Dieser Bahnhof wurde bereits hinzugefügt.",
+            "reauth_successful": "API-Schlüssel aktualisiert."
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "title": "Aktualisierungsintervall",
+                "description": "NS erlaubt **{limit} Anfragen pro 5 Minuten** je API-Schlüssel. Alle Bahnhöfe mit demselben Schlüssel teilen sich dieses Kontingent. Dieser Bahnhof benötigt **{requests}** Anfragen pro Aktualisierung (eine pro verfolgtem Ziel). Mit dem aktuellen Intervall kommen alle deine Bahnhöfe zusammen auf etwa **{usage}** Anfragen pro 5 Minuten.",
+                "data": {
+                    "scan_interval": "Aktualisieren alle"
+                },
+                "data_description": {
+                    "scan_interval": "In Sekunden, zwischen 15 und 3600. Standardwert: 60."
+                }
+            }
+        },
+        "error": {
+            "rate_limit": "Dieses Intervall würde das NS-Limit für deinen API-Schlüssel überschreiten. Wähle ein längeres Intervall."
+        }
+    },
+    "config_subentries": {
+        "destination": {
+            "initiate_flow": {
+                "user": "Ziel verfolgen"
+            },
+            "entry_type": "Nächster Zug nach",
+            "step": {
+                "user": {
+                    "title": "Ziel ab {station} verfolgen",
+                    "description": "Wähle aus, wohin du von {station} fahren möchtest. Wie der Reiseplaner auf ns.nl zeigen die Sensoren den nächsten passenden Zug ab {station} mit Abfahrtszeit, Verspätung, Gleis, Endbahnhof und Ankunftszeit an. Fährt heute kein Zug mehr, siehst du den ersten Zug für morgen.",
+                    "data": {
+                        "destination": "Ziel",
+                        "direct_only": "Nur Direktzüge"
+                    },
+                    "data_description": {
+                        "destination": "Bahnhof, zu dem du fahren möchtest.",
+                        "direct_only": "Aus: Nächster Zug auf der schnellsten Route, gegebenenfalls mit Umstieg. Ein: Nur Direktzüge ohne Umstieg."
+                    }
+                },
+                "reconfigure": {
+                    "title": "Ziel ändern",
+                    "description": "Wie der Reiseplaner auf ns.nl zeigen die Sensoren den nächsten Zug ab {station} an, mit dem du dieses Ziel erreichst. Fährt heute kein Zug mehr, siehst du den ersten Zug für morgen.",
+                    "data": {
+                        "destination": "Ziel",
+                        "direct_only": "Nur Direktzüge"
+                    },
+                    "data_description": {
+                        "destination": "Bahnhof, zu dem du fahren möchtest.",
+                        "direct_only": "Aus: Nächster Zug auf der schnellsten Route, gegebenenfalls mit Umstieg. Ein: Nur Direktzüge ohne Umstieg."
+                    }
+                }
+            },
+            "error": {
+                "same_station": "Wähle einen anderen Bahnhof als den Abfahrtsbahnhof aus.",
+                "already_followed": "Du verfolgst dieses Ziel bereits mit diesen Einstellungen."
+            },
+            "abort": {
+                "entry_not_loaded": "Der Bahnhof ist nicht geladen. Prüfe die Integration auf Fehler und versuche es erneut.",
+                "reconfigure_successful": "Ziel aktualisiert."
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "departure": {
+                "name": "Abfahrt"
+            },
+            "direction": {
+                "name": "Fahrtrichtung"
+            },
+            "planned_departure": {
+                "name": "Geplante Abfahrt"
+            },
+            "delay": {
+                "name": "Verspätung"
+            },
+            "track": {
+                "name": "Gleis"
+            },
+            "status": {
+                "name": "Status",
+                "state": {
+                    "on_time": "Pünktlich",
+                    "delayed": "Verspätet",
+                    "cancelled": "Ausgefallen"
+                }
+            },
+            "message": {
+                "name": "Meldung"
+            },
+            "arrival": {
+                "name": "Ankunft"
+            },
+            "transfers": {
+                "name": "Umstiege"
+            }
+        },
+        "binary_sensor": {
+            "track_changed": {
+                "name": "Gleisänderung"
+            }
+        }
+    }
+}
